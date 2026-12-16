@@ -4,19 +4,7 @@ import { LinkButton } from "@/components/ui/button";
 import { PapersLockup } from "@/components/brand/papers-lockup";
 import { EdgeLines, Iso } from "./iso";
 import { RevealOnView } from "./digitize/reveal-on-view";
-
-/** Same masked word-rise as the hero and digitize headings. */
-function RiseText({ text, delay = 0 }: { text: string; delay?: number }) {
-  return text.split(" ").map((word, i) => (
-    <span key={i}>
-      <span className="rise-mask">
-        <span className="rise" style={{ animationDelay: `${(delay + i * 0.04).toFixed(3)}s` }}>{word}</span>
-      </span>{" "}
-    </span>
-  ));
-}
-
-const fade = (delay: number) => ({ animationDelay: `${delay}s` });
+import { delay as fade, RiseText } from "./rise";
 
 const USES = [
   { art: "devices", size: "w-[54%]", title: "Selling a phone or laptop", body: "Transfer the receipt to the buyer. The proof of purchase and the warranty claim go with the device." },
@@ -36,7 +24,7 @@ export function UsesSection() {
       <RevealOnView className="mt-12">
         <ul className="grid grid-cols-[minmax(0,1fr)] gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {USES.map((u, i) => (
-            <li key={u.title} className="blur-in" style={fade(0.1 + i * 0.08)}>
+            <li key={u.title} className="fade-up" style={fade(i * 0.06)}>
               <div className="relative grid aspect-[16/9] place-items-center sm:aspect-[4/3] overflow-hidden rounded-xl bg-surface text-fg shadow-[var(--shadow-card)]">
                 <EdgeLines reach="calc(22% - 14px)" />
                 <Iso name={u.art} className={`max-h-[78%] object-contain ${u.size}`} />
@@ -66,10 +54,10 @@ export function BusinessSection() {
             <h2 className="text-[32px] leading-[38px] sm:text-[40px] sm:leading-[46px]">
               <RiseText text="For businesses, a receipt is one email address away." />
             </h2>
-            <p className="blur-in mt-4 text-lg opacity-70" style={fade(0.35)}>
+            <p className="fade-up mt-4 text-lg opacity-70" style={fade(0.3)}>
               Type the customer&rsquo;s email, add the items, and send. They don&rsquo;t need the app installed. The receipt is waiting when they sign in.
             </p>
-            <div className="blur-in mt-8" style={fade(0.5)}>
+            <div className="fade-up mt-8" style={fade(0.4)}>
               <LinkButton href="/signin?next=/app/issue" size="lg" variant="secondary" className="border-transparent">
                 Start issuing receipts
               </LinkButton>
@@ -77,7 +65,7 @@ export function BusinessSection() {
           </RevealOnView>
           <RevealOnView className="relative grid min-h-[260px] place-items-center lg:min-h-[340px]">
             <EdgeLines reach="calc(50% - min(26vw, 150px) - 12px)" />
-            <div className="blur-in" style={fade(0.2)}>
+            <div className="fade-up" style={fade(0.15)}>
               <Iso name="mail" inverse className="w-[min(52vw,300px)]" />
             </div>
           </RevealOnView>
@@ -86,7 +74,7 @@ export function BusinessSection() {
         <RevealOnView className="mt-16 lg:mt-20">
           <ul className="grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-10 border-t border-bg/15 pt-10 sm:grid-cols-3">
             {BUSINESS.map((f, i) => (
-              <li key={f.title} className="blur-in" style={fade(i * 0.08)}>
+              <li key={f.title} className="fade-up" style={fade(i * 0.06)}>
                 <Iso name={f.art} inverse className="-ml-1.5 w-14" />
                 <p className="mt-4 font-medium">{f.title}</p>
                 <p className="mt-1 opacity-70">{f.body}</p>
@@ -107,7 +95,7 @@ export function SiteFooter() {
           <h2 className="text-[28px] leading-[34px]">
             <RiseText text="Start with a receipt you already have." />
           </h2>
-          <Link href="/welcome" style={fade(0.3)} className="blur-in pressable mt-4 inline-flex h-11 items-center gap-2 font-medium text-accent hover:underline">
+          <Link href="/welcome" style={fade(0.3)} className="fade-up pressable mt-4 inline-flex h-11 items-center gap-2 font-medium text-accent hover:underline">
             Open Papers <ArrowRight weight="bold" className="size-4" aria-hidden />
           </Link>
         </RevealOnView>

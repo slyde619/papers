@@ -1,20 +1,13 @@
 import { LinkButton } from "@/components/ui/button";
 import { Receipt } from "./receipt";
+import { delay, STAGGER, Word } from "./rise";
 
-const STAGGER = 0.055;
-const LINE_GAP = 0.14;
+const START = 0.05;
+const LINE_GAP = 0.06;
 const LINES = [["Every", "phone", "has", "a", "past."], ["Now", "it", "has"]] as const;
-const PAYOFF_DELAY = 0.1 + (LINES[0].length + LINES[1].length) * STAGGER + LINE_GAP + 0.12;
-
-function Word({ children, delay }: { children: React.ReactNode; delay: number }) {
-  return (
-    <span className="rise-mask">
-      <span className="rise" style={{ animationDelay: `${delay.toFixed(3)}s` }}>
-        {children}
-      </span>
-    </span>
-  );
-}
+const wordAt = (li: number, wi: number) => START + (li * LINES[0].length + wi) * STAGGER + li * LINE_GAP;
+// The payoff gets one extra beat so it lands on its own.
+const PAYOFF_AT = wordAt(1, LINES[1].length) + 0.08;
 
 export function Hero() {
   return (
@@ -25,21 +18,21 @@ export function Hero() {
             <span key={li} className="block">
               {line.map((word, wi) => (
                 <span key={wi}>
-                  <Word delay={0.1 + (li * LINES[0].length + wi) * STAGGER + li * LINE_GAP}>{word}</Word>{" "}
+                  <Word at={wordAt(li, wi)}>{word}</Word>{" "}
                 </span>
               ))}
               {li === 1 && (
-                <Word delay={PAYOFF_DELAY}>
+                <Word at={PAYOFF_AT}>
                   <em className="text-accent">papers.</em>
                 </Word>
               )}
             </span>
           ))}
         </h1>
-        <p className="blur-in max-w-[540px] text-lg text-balance text-fg-2" style={{ animationDelay: "0.7s" }}>
+        <p className="fade-up max-w-[540px] text-lg text-balance text-fg-2" style={delay(0.4)}>
           One receipt that follows the phone, from the shop to every owner after.
         </p>
-        <div className="blur-in flex flex-wrap justify-center gap-3" style={{ animationDelay: "0.9s" }}>
+        <div className="fade-up flex flex-wrap justify-center gap-3" style={delay(0.5)}>
           <LinkButton href="/welcome" size="lg">
             Get your papers
           </LinkButton>

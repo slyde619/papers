@@ -15,7 +15,9 @@ export function RevealOnView({ className, children }: { className?: string; chil
           io.disconnect();
         }
       },
-      { rootMargin: "0px 0px -15% 0px" },
+      // Huge top margin: anything already scrolled past counts as seen, so a fast
+      // scroll or mid-page reload never leaves a heading stuck hidden.
+      { rootMargin: "100000px 0px -8% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();

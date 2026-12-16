@@ -39,7 +39,7 @@ export function Receipt({
 }: ReceiptProps) {
   return (
     <div className="relative flex h-[480px] items-end overflow-hidden">
-      <div className="receipt-feed relative w-full bg-fg font-mono text-[13px] leading-[1.7] font-medium text-bg uppercase shadow-[0_0_80px_color-mix(in_srgb,var(--accent)_12%,transparent)]">
+      <div className="receipt-in relative w-full bg-fg font-mono text-[13px] leading-[1.7] font-medium text-bg uppercase shadow-[0_0_80px_color-mix(in_srgb,var(--accent)_12%,transparent)]">
         <div aria-hidden className="receipt-zig absolute inset-x-0 -top-2.5 rotate-180" />
         <div className="flex flex-col px-6 pt-6 pb-9">
           <div className="text-center text-[14px] font-bold tracking-[0.1em]">{shop}</div>

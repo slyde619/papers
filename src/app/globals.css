@@ -229,18 +229,20 @@
   margin: 12px 0;
   background: radial-gradient(circle, var(--bg) 1.1px, transparent 1.3px) 0 50% / 8px 4px repeat-x;
 }
-@keyframes receipt-feed {
-  0% { transform: translateY(34%); }
-  30%, 100% { transform: translateY(0); }
+/* Hero receipt: prints up once, then the stamp lands. No loop. */
+@keyframes receipt-in {
+  from { opacity: 0; transform: translateY(40%); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes receipt-stamp {
-  0%, 32% { opacity: 0; transform: rotate(-8deg) scale(1.6); }
-  36%, 100% { opacity: 1; transform: rotate(-8deg) scale(1); }
+  from { opacity: 0; transform: rotate(-8deg) scale(1.5); }
+  to { opacity: 1; transform: rotate(-8deg) scale(1); }
 }
-.receipt-feed { animation: receipt-feed 7s steps(18) infinite; }
-.receipt-stamp { animation: receipt-stamp 7s ease-out infinite; }
+.receipt-in { animation: receipt-in 1100ms var(--ease-out) 550ms both; }
+.receipt-stamp { animation: receipt-stamp 320ms var(--ease-out) 1300ms both; }
 @media (prefers-reduced-motion: reduce) {
-  .receipt-feed, .receipt-stamp { animation: none; }
+  .receipt-in { animation: fade-in 300ms ease both; }
+  .receipt-stamp { animation: none; transform: rotate(-8deg); }
 }
 
 .rise-mask {
@@ -250,21 +252,27 @@
   padding: 0 0.08em 0.14em;
   margin: 0 -0.08em -0.14em;
 }
+/* One entrance language for the landing page: headings rise out of a mask,
+   everything else fades up. Same curve everywhere, compositor-only properties. */
 .rise {
   display: inline-block;
-  animation: rise 1s cubic-bezier(0.625, 0.05, 0, 1) both;
+  animation: rise 700ms var(--ease-out) both;
 }
 @keyframes rise {
   from { transform: translateY(105%); }
   to { transform: none; }
 }
-.blur-in { animation: blur-in 900ms var(--ease-out) both; }
-@keyframes blur-in {
-  from { opacity: 0; transform: translateY(10px); filter: blur(8px); }
-  to { opacity: 1; transform: none; filter: none; }
+.fade-up { animation: fade-up 600ms var(--ease-out) both; }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rise, .blur-in { animation: none; }
+  .rise { animation: none; }
+  .fade-up { animation-name: fade-in; animation-duration: 300ms; }
 }
 
 @keyframes skeleton {
@@ -335,19 +343,25 @@
 @property --x {
   syntax: "<percentage>";
   inherits: true;
-  initial-value: 50%;
+  initial-value: 100%;
 }
+/* Digitize demo: one pass of the scan line, paper in on the left, Papers out. */
 @keyframes digitize-sweep {
-  0%, 100% { --x: 22%; }
-  50% { --x: 78%; }
+  from { --x: 100%; }
+  to { --x: 0%; }
 }
-.digitize-auto { animation: digitize-sweep 8s ease-in-out infinite; }
-.digitize-range:focus-visible + .digitize-line .digitize-knob {
-  outline: 2px solid var(--fg);
-  outline-offset: 3px;
+@keyframes digitize-line-out {
+  to { opacity: 0; }
 }
+.digitize-sweep { animation: digitize-sweep 1600ms var(--ease-in-out) 400ms both; }
+.digitize-sweep .digitize-line { animation: digitize-line-out 300ms ease 2000ms both; }
 @media (prefers-reduced-motion: reduce) {
-  .digitize-auto { animation: none; }
+  .digitize-sweep { animation-duration: 0ms; animation-delay: 0ms; }
+  .digitize-sweep .digitize-line { animation-duration: 0ms; animation-delay: 0ms; }
 }
 
-.reveal-wait .rise, .reveal-wait .blur-in { animation-play-state: paused; }
+.reveal-wait .rise,
+.reveal-wait .fade-up,
+.reveal-wait.digitize-sweep,
+.reveal-wait .digitize-sweep,
+.reveal-wait .digitize-line { animation-play-state: paused; }
