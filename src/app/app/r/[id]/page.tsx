@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CaretLeft, WarningOctagon } from "@phosphor-icons/react/dist/ssr";
 import { Page, PageHeader } from "@/components/app/page-header";
 import { ReceiptView } from "@/components/receipt-view";
 import { HistoryList } from "@/components/history-list";
 import { QR } from "@/components/qr";
-import { getReceiptWithHistory, canView, getSession, appUrl } from "@/lib/data";
+import { getReceiptWithHistory, canView, requireSession, appUrl } from "@/lib/data";
 import { normalizeReceiptId } from "@/lib/ids";
 import { TransferSheet } from "./transfer-sheet";
 import { ShareButton } from "./share-button";
@@ -37,8 +37,7 @@ async function Detail({ params }: { params: Params }) {
   const { id: raw } = await params;
   const id = normalizeReceiptId(raw);
   if (!id) notFound();
-  const me = await getSession();
-  if (!me) redirect(`/signin?next=/app/r/${id}`);
+  const me = await requireSession(`/app/r/${id}`);
   const data = await getReceiptWithHistory(id);
   if (!data || !canView(data.receipt, data.history, { id: me.userId, email: me.email })) notFound();
   const { receipt: r, history, intact } = data;
@@ -80,7 +79,7 @@ async function Detail({ params }: { params: Params }) {
         {isOwner || passedOn ? (
           <TransferSheet id={r.id} issuerName={r.issuerName} canTransfer={isOwner} className="col-span-2 sm:col-auto" />
         ) : null}
-        <PdfButton />
+        <PdfButton id={r.id} />
         <ShareButton id={r.id} url={verifyUrl} title={`Receipt ${r.id} from ${r.issuerName}`} />
       </div>
 

@@ -71,6 +71,7 @@ export function AccountForm(props: { email: string; name: string; businessName: 
           startLeave(async () => {
             await signOut();
             router.replace("/signin");
+            router.refresh();
           })
         }
       >
