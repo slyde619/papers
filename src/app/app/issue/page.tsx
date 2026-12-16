@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Page, PageHeader } from "@/components/app/page-header";
-import { getUser } from "@/lib/data";
+import { getUser, requireSession } from "@/lib/data";
 import { IssueForm } from "./issue-form";
 import { BusinessSetup } from "./business-setup";
 
@@ -20,6 +20,7 @@ export default function IssuePage() {
 }
 
 async function IssueContent() {
+  await requireSession("/app/issue");
   const me = await getUser();
   if (!me) redirect("/signin?next=/app/issue");
   if (!me.businessName) return <BusinessSetup />;

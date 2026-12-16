@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   devIndicators: false,
-  serverExternalPackages: ["@formepdf/core"],
+  serverExternalPackages: ["@formepdf/core", "mongoose", "nodemailer"],
   partialPrefetching: true,
   turbopack: {
     rules: {

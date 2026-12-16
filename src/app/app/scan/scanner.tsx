@@ -5,7 +5,7 @@ import { Camera, ImageSquare, ArrowCounterClockwise, WarningCircle, Sparkle } fr
 import { toast } from "sonner";
 import type { Extracted } from "@/lib/extract-schema";
 import { saveScannedReceipt } from "@/lib/actions";
-import { useMockExtract } from "@/lib/mock/extract";
+import { useExtract } from "@/lib/use-extract";
 import { useSubmitLock } from "@/lib/use-submit-lock";
 import { CURRENCIES, formatMoney, sumItems, toMinor } from "@/lib/money";
 import { Button } from "@/components/ui/button";
@@ -46,7 +46,7 @@ export function Scanner() {
   const [saving, startSave] = useTransition();
   const lock = useSubmitLock();
 
-  const { object, submit, isLoading, error, stop, clear } = useMockExtract({
+  const { object, submit, isLoading, error, stop, clear } = useExtract({
     onFinish: ({ object: o }) => {
       if (!o) return;
       if (!o.isReceipt) return;

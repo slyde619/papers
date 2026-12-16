@@ -6,8 +6,7 @@ import { ReceiptsToolbar } from "@/components/app/receipts-toolbar";
 import { ListSkeleton, ReceiptRow } from "@/components/app/receipt-row";
 import { LoadMore } from "@/components/app/load-more";
 import { LinkButton } from "@/components/ui/button";
-import { listReceipts, type Tab, getSession } from "@/lib/data";
-import { redirect } from "next/navigation";
+import { listReceipts, type Tab, requireSession } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Receipts" };
 
@@ -33,8 +32,7 @@ export default function ReceiptsPage({ searchParams }: { searchParams: SP }) {
 
 async function ReceiptList({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
-  const me = await getSession();
-  if (!me) redirect("/signin?next=/app");
+  const me = await requireSession("/app");
   const tab: Tab = sp.tab === "issued" || sp.tab === "past" ? sp.tab : "owned";
   const q = (sp.q ?? "").slice(0, 100);
   const { rows, nextCursor } = await listReceipts({ tab, email: me.email, userId: me.userId, q });
