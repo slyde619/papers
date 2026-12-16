@@ -18,7 +18,7 @@ const authCodeSchema = new Schema<AuthCodeRecord>(
     lastSentAt: { type: Date, required: true },
     createdAt: { type: Date, default: Date.now },
   },
-  { versionKey: false },
+  { versionKey: false, timestamps: true },
 );
 
 authCodeSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });

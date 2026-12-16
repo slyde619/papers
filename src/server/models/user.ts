@@ -9,7 +9,7 @@ const userSchema = new Schema<User>(
     businessName: { type: String, default: null },
     createdAt: { type: Date, default: Date.now },
   },
-  { id: false, versionKey: false },
+  { id: false, versionKey: false, timestamps: true },
 );
 
 export const UserModel = (models.User as Model<User> | undefined) ?? model<User>("User", userSchema);

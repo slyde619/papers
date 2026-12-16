@@ -16,7 +16,7 @@ const sessionSchema = new Schema<SessionRecord>(
     expiresAt: { type: Date, required: true },
     createdAt: { type: Date, default: Date.now },
   },
-  { versionKey: false },
+  { versionKey: false, timestamps: true },
 );
 
 sessionSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });

@@ -27,7 +27,7 @@ const receiptSchema = new Schema<Receipt>(
     hash: { type: String, required: true },
     createdAt: { type: Date, default: Date.now },
   },
-  { id: false, versionKey: false },
+  { id: false, versionKey: false, timestamps: true },
 );
 
 export const ReceiptModel = (models.Receipt as Model<Receipt> | undefined) ?? model<Receipt>("Receipt", receiptSchema);

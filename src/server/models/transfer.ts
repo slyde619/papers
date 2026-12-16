@@ -11,7 +11,7 @@ const transferSchema = new Schema<Transfer>(
     note: { type: String, default: null },
     createdAt: { type: Date, default: Date.now },
   },
-  { id: false, versionKey: false },
+  { id: false, versionKey: false, timestamps: true },
 );
 
 export const TransferModel = (models.Transfer as Model<Transfer> | undefined) ?? model<Transfer>("Transfer", transferSchema);
